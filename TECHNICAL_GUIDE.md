@@ -959,9 +959,9 @@ Ideas that fit the architecture:
 - **Real-provider runs (Groq or other) were not executed during development**, because no
   API key was available. The provider client is tested with mocked HTTP and a scripted
   LLM.
-- **PyMuPDF is AGPL-3.0.** That is fine for a portfolio or internal use. A closed-source
-  commercial product would need a commercial PyMuPDF licence, or a switch to `pypdf`
-  (MIT) or `pdfplumber`.
+- **PyMuPDF is AGPL-3.0**, which is why AgentOps is AGPL-3.0 (see the README). That is fine
+  for a portfolio or internal use. A closed-source commercial product would need a commercial
+  PyMuPDF licence, or a switch to `pypdf` (BSD) or `pdfplumber` (MIT) behind `extract_pdf()`.
 
 ---
 

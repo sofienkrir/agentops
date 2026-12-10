@@ -138,6 +138,20 @@ This is a **portfolio project and working prototype**, not a production system:
 - Real LLM providers are tested with mocked HTTP and a scripted model, and were run with
   Groq on real public reports during development.
   Semantic embeddings are implemented but not evaluated here (see the evaluation README).
-- PyMuPDF is licensed AGPL-3.0. Choose a licence for this repository with that in mind.
-
 All sample documents, companies and figures are **fictional** and were generated for testing.
+
+## Licence
+
+Copyright (C) 2026 Sofien Krir
+
+AGPL-3.0, because AgentOps uses PyMuPDF (AGPL-3.0). The full text is in
+[LICENSE](LICENSE); `AGPL-3.0-or-later` is the SPDX identifier. Anyone who redistributes
+AgentOps, or runs a modified version as a network service, has to offer the corresponding
+source under the same licence.
+
+PDF extraction is the one part that makes this the licence: it sits behind
+`extract_pdf()` in `backend/app/document_processing/extractor.py` and nothing else in the
+project imports a PDF library, so a variant under a permissive licence — `pypdf` (BSD) or
+`pdfplumber` (MIT) — is a contained change to that module. It would have to be measured
+again: page text decides chunk boundaries, and the extraction rules were tuned on what
+PyMuPDF reads.
