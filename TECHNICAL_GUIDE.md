@@ -956,9 +956,9 @@ Ideas that fit the architecture:
 - **No OCR**: scanned PDFs are rejected.
 - **Hashing embeddings are lexical.** Semantic embeddings are optional and were not
   evaluated in the build environment, because the model download was blocked there.
-- **Real-provider runs (Groq or other) were not executed during development**, because no
-  API key was available. The provider client is tested with mocked HTTP and a scripted
-  LLM.
+- **Real providers are tested with mocked HTTP and a scripted model**, and the application
+  was run with Groq (`openai/gpt-oss-120b`) on real public reports during development. The
+  measurements are in the README, section *Measured results*.
 - **PyMuPDF is AGPL-3.0**, which is why AgentOps is AGPL-3.0 (see the README). That is fine
   for a portfolio or internal use. A closed-source commercial product would need a commercial
   PyMuPDF licence, or a switch to `pypdf` (BSD) or `pdfplumber` (MIT) behind `extract_pdf()`.

@@ -105,7 +105,9 @@ optimistic: this labelled set is also the development set.
   An LLM- or NLI-based entailment check would be the next step.
 - **Demo mode only.** The workflow numbers come from the deterministic demo engine.
   In demo mode findings are extracted sentences, so their support rate is close to 100%
-  by construction. Real-LLM runs (Groq or another OpenAI-compatible provider) were not
-  evaluated because no API key was available.
+  by construction. This suite does not run a real LLM, so it measures nothing about one.
+  The application was run with Groq (`openai/gpt-oss-120b`) on real public reports during
+  development, and what that was measured against is
+  `scripts/benchmark_real_documents.py` (see the README, section *Measured results*).
 - **Tie-breaking.** Retrieval ties are broken by chunk id, which contains a randomly
   generated document id. Recall@1 can therefore move by one query (±1.7 points) between runs.
