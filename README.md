@@ -56,8 +56,10 @@ The core of AgentOps is not the LLM; it is what surrounds it:
   claims are caught. Unsupported claims never reach the report body.
 - **The model proposes figures, AgentOps checks them.** With an LLM, figures are extracted
   by the model, each with the exact text it read. AgentOps keeps a figure only if that quote
-  is in the cited passage and the number is in the quote; it computes the value and unit
-  itself, and keeps a period only if the passage (or the section heading above it) states it.
+  is in the cited passage, the number is in the quote, and the quote reads that number as that
+  metric rather than as another figure ("Adjusted EBIT amounted to EUR 1,470.6 million", one
+  column of a flattened table row); it computes the value and unit itself, and keeps a period
+  only when the quote or the last period heading above it states it.
 - **Documents are data.** Instruction-like text is flagged, fenced and excluded from
   evidence. Tools are allow-listed and their arguments validated. Nothing from a document is executed.
 - **Graceful degradation.** If the LLM fails or returns invalid JSON, that step falls back
@@ -70,7 +72,7 @@ Measured with `python scripts/run_evaluation.py` on four small **fictional** doc
 
 | What | Result |
 |---|---|
-| Retrieval, 30 labelled queries (hybrid) | Recall@3 100%, Hit@1 93.3%, MRR 0.967 — on a 12-chunk corpus, so this is easy |
+| Retrieval, 30 labelled queries (hybrid) | Recall@3 100%, Hit@1 96.7%, MRR 0.983 — on a 12-chunk corpus, so this is easy |
 | Claim verification, 40 labelled claims | F1 0.839 for detecting unsupported claims, vs 0.222 (citation-only baseline) and 0.609 (citation + number check) |
 | Research workflow, 5 tasks × 3 runs, demo mode | 15/15 completed; 6/6 planted contradictions found with no false alarms; injected "no material risks" claim reported 0 times; identical results across repeats |
 | Error handling | 6/6 scenarios handled (unknown document, invalid task, non-PDF, tool crash mid-run, …) |
@@ -108,7 +110,7 @@ Then go to **Documents → Load sample documents → Research → Example 1 → 
 | Backend | Python 3.11–3.13, FastAPI, Pydantic v2, LangGraph, ChromaDB, PyMuPDF, SQLite, httpx |
 | Retrieval | Hybrid: embeddings (local hashing by default, optional Sentence-Transformers) + BM25, fused with Reciprocal Rank Fusion |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, React Router |
-| Quality | pytest (136 tests, ~92% coverage), Vitest, ruff, evaluation suite, live smoke test (23 checks), Playwright browser check during development |
+| Quality | pytest (143 tests, ~92% coverage), Vitest, ruff, evaluation suite, live smoke test (23 checks), Playwright browser check during development |
 | Optional | Docker Compose (backend + nginx frontend) |
 
 ## Documentation
@@ -128,6 +130,11 @@ This is a **portfolio project and working prototype**, not a production system:
 - Research runs execute in in-process threads (a task queue would be needed at scale).
 - No OCR. Without an LLM, figure extraction is pattern-based and English-only. Tables are
   read as flattened text, not as tables.
+- A figure stated in prose inside a segment's section ("Revenue grew by 1.0% ... to USD 11.1bn"
+  under a "Logistics & Services" heading) can still be read as the whole company's: the sentence
+  names no subject, so nothing AgentOps can check in the text says otherwise. Figures read from
+  a table row, and any the model attributes to a segment, are checked against that row's own
+  words and are never stored as the group's.
 - Real LLM providers are tested with mocked HTTP and a scripted model, and were run with
   Groq on real public reports during development.
   Semantic embeddings are implemented but not evaluated here (see the evaluation README).
