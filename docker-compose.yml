@@ -1,0 +1,30 @@
+# Optional: run AgentOps with Docker Desktop.
+#   docker compose up --build      then open http://localhost:8080
+# Configuration comes from .env (copy .env.example first). Data persists in the agentops-storage volume.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      STORAGE_DIR: /app/storage
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - agentops-storage:/app/storage
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  agentops-storage:

@@ -1,0 +1,4 @@
+# Optional: semantic embeddings (EMBEDDING_PROVIDER=sentence_transformers).
+# Large download (PyTorch). Not needed for demo mode, which uses local hashing embeddings.
+-r requirements.txt
+sentence-transformers>=3.0,<6

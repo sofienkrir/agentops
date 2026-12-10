@@ -1,0 +1,35 @@
+{
+  "description": "End-to-end research tasks. 'expected_contradictions' lists the (metric, period) pairs whose values deliberately disagree between the selected documents, read from scripts/generate_sample_documents.py. Tasks with an empty list must not report any contradiction.",
+  "tasks": [
+    {
+      "id": "W1",
+      "task": "Analyze these reports, identify the main financial risks, compare their findings, identify contradictions, and generate a professional report with citations.",
+      "documents": ["kestrel_annual_report_2025.pdf", "meridian_analyst_note_kestrel_2025.pdf", "kestrel_sustainability_risk_update_2025.pdf", "halcyon_agritech_interim_report_h1_2025.pdf"],
+      "expected_contradictions": [["revenue", "2025"], ["ebitda_margin", "2025"], ["net_debt", "2025"], ["leverage", "2025"], ["customer_concentration", "2025"], ["fuel_hedge_ratio", "2026"]]
+    },
+    {
+      "id": "W2",
+      "task": "Compare the figures reported for Kestrel Freight Group in the annual report and the analyst note, and list any contradictions.",
+      "documents": ["kestrel_annual_report_2025.pdf", "meridian_analyst_note_kestrel_2025.pdf"],
+      "expected_contradictions": [["revenue", "2025"], ["ebitda_margin", "2025"], ["net_debt", "2025"], ["leverage", "2025"], ["fuel_hedge_ratio", "2026"]]
+    },
+    {
+      "id": "W3",
+      "task": "Identify inconsistencies between Kestrel's annual report and its sustainability and risk update.",
+      "documents": ["kestrel_annual_report_2025.pdf", "kestrel_sustainability_risk_update_2025.pdf"],
+      "expected_contradictions": [["customer_concentration", "2025"]]
+    },
+    {
+      "id": "W4",
+      "task": "Summarise the main risks for Halcyon Agritech in the first half of 2025.",
+      "documents": ["halcyon_agritech_interim_report_h1_2025.pdf"],
+      "expected_contradictions": []
+    },
+    {
+      "id": "W5",
+      "task": "What does the sustainability update say about cyber security, emissions and customer concentration risk?",
+      "documents": ["kestrel_sustainability_risk_update_2025.pdf"],
+      "expected_contradictions": []
+    }
+  ]
+}

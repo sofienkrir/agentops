@@ -1,0 +1,13 @@
+# AgentOps backend runtime dependencies (exact versions verified with the test suite).
+# Python 3.11 - 3.13.
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+langgraph==1.2.25
+langchain-core==1.9.2
+chromadb==1.5.9
+pymupdf==2.2
+httpx==0.29.0
+numpy==2.5.5

@@ -1,0 +1,12 @@
+{
+  "_comment": "Format example with an invented company. Copy to local/real_documents.json, put the PDFs in local/pdfs/ and list figures you checked by hand in each PDF. local/ is ignored by git: never commit third-party reports.",
+  "documents": [
+    {"file": "example_company_q3_2025.pdf"}
+  ],
+  "figures": [
+    {"file": "example_company_q3_2025.pdf", "metric": "revenue", "period": "Q3 2025", "value": 1234.5, "unit": "EUR million", "page": 3},
+    {"file": "example_company_q3_2025.pdf", "metric": "ebitda_margin", "period": "9M 2025", "value": 18.2, "unit": "%", "page": 4},
+    {"file": "example_company_q3_2025.pdf", "metric": "net_debt", "period": "30 Sep 2025", "value": 850.0, "unit": "EUR million", "page": 5},
+    {"file": "example_company_q3_2025.pdf", "metric": "leverage", "period": "30 Sep 2025", "value": 1.4, "unit": "x", "page": 5}
+  ]
+}

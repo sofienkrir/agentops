@@ -1,0 +1,136 @@
+# AgentOps — AI Research & Workflow Agent
+
+AgentOps reads a set of PDF documents and carries out a multi-step research task.
+
+- It plans research questions and retrieves evidence with hybrid search.
+- It runs deterministic analysis tools that extract figures, compare them across documents, compute changes and classify risks.
+- It **verifies every finding against its sources** and writes a structured report.
+- Every citation opens the exact passage and PDF page.
+
+Each step is observable: decisions, retrieval queries, tool calls, verification
+outcomes, retries and errors.
+
+![Research workspace](docs/screenshots/research.png)
+
+| Report with source panel | Workflow observability |
+|---|---|
+| ![Report](docs/screenshots/report-citation.png) | ![Observability](docs/screenshots/observability.png) |
+
+## What it does
+
+- **Document workspace.** Upload PDFs with size, type and page validation. Text is extracted
+  page by page with PyMuPDF; headers and footers are removed; text is chunked page-aware and
+  indexed in ChromaDB. Each document shows its status, metadata, page previews, extraction
+  errors and flagged passages, and can be searched.
+- **Research workspace.** Describe a task and select documents. An 8-step LangGraph
+  workflow runs with a live stepper and an activity feed.
+- **Reports.** Nine sections:
+  - executive summary;
+  - main findings (facts, computed analysis and interpretation, kept apart);
+  - risks;
+  - comparisons;
+  - contradictions;
+  - missing information;
+  - limitations;
+  - conclusion;
+  - an evidence index.
+
+  Rejected claims are listed separately, and the report exports to Markdown.
+- **Observability.** Per-step durations, tool calls with arguments and results, retrieval
+  scores, verification outcomes, fallbacks and errors. There is no chain-of-thought;
+  events record actions only.
+- **Retrieval Lab.** Test BM25, vector and hybrid (RRF) retrieval with scores and pages.
+- **Provider abstraction.** Groq or any OpenAI-compatible server (Ollama, LM Studio,
+  OpenRouter…), or a **clearly labelled deterministic demo mode** that needs no key and
+  costs nothing.
+
+## Quality and safety
+
+The core of AgentOps is not the LLM; it is what surrounds it:
+
+- **Evidence ids, not free text.** The model can only cite `E1`, `E2`…, ids of passages
+  actually retrieved in that run. File, page and chunk are attached by AgentOps, never by
+  the model.
+- **Verification.** Invented ids, numbers missing from the sources (years must match
+  exactly), numbers recombined across sentences, negation mismatches and weakly supported
+  claims are caught. Unsupported claims never reach the report body.
+- **The model proposes figures, AgentOps checks them.** With an LLM, figures are extracted
+  by the model, each with the exact text it read. AgentOps keeps a figure only if that quote
+  is in the cited passage and the number is in the quote; it computes the value and unit
+  itself, and keeps a period only if the passage (or the section heading above it) states it.
+- **Documents are data.** Instruction-like text is flagged, fenced and excluded from
+  evidence. Tools are allow-listed and their arguments validated. Nothing from a document is executed.
+- **Graceful degradation.** If the LLM fails or returns invalid JSON, that step falls back
+  to the deterministic engine, and the fallback is visible in Observability.
+
+## Measured results
+
+Measured with `python scripts/run_evaluation.py` on four small **fictional** documents
+(details and limits in [`data/evaluation/README.md`](data/evaluation/README.md)):
+
+| What | Result |
+|---|---|
+| Retrieval, 30 labelled queries (hybrid) | Recall@3 100%, Hit@1 93.3%, MRR 0.967 — on a 12-chunk corpus, so this is easy |
+| Claim verification, 40 labelled claims | F1 0.839 for detecting unsupported claims, vs 0.222 (citation-only baseline) and 0.609 (citation + number check) |
+| Research workflow, 5 tasks × 3 runs, demo mode | 15/15 completed; 6/6 planted contradictions found with no false alarms; injected "no material risks" claim reported 0 times; identical results across repeats |
+| Error handling | 6/6 scenarios handled (unknown document, invalid task, non-PDF, tool crash mid-run, …) |
+
+On real reports, `python scripts/benchmark_real_documents.py` compares the extracted figures
+with figures checked by hand in the PDFs (correct, no period, wrong period, missed). The PDFs
+and the expected figures stay in `local/`, which git ignores.
+
+The verifier's known blind spots are measured, not hidden:
+- single-word swaps ("Hold" → "Buy");
+- antonyms;
+- a wrong year that appears in the same sentence;
+- synonym paraphrases, which are wrongly rejected.
+
+## Quick start
+
+See **[QUICK_START.md](QUICK_START.md)** for exact Windows / VS Code commands. In short:
+
+```powershell
+# terminal 1
+cd backend; py -3.12 -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000
+
+# terminal 2
+cd frontend; npm install; npm run dev        # http://localhost:5173
+```
+
+Then go to **Documents → Load sample documents → Research → Example 1 → Run research**.
+
+## Tech stack
+
+| Layer | Stack |
+|---|---|
+| Backend | Python 3.11–3.13, FastAPI, Pydantic v2, LangGraph, ChromaDB, PyMuPDF, SQLite, httpx |
+| Retrieval | Hybrid: embeddings (local hashing by default, optional Sentence-Transformers) + BM25, fused with Reciprocal Rank Fusion |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, React Router |
+| Quality | pytest (136 tests, ~92% coverage), Vitest, ruff, evaluation suite, live smoke test (23 checks), Playwright browser check during development |
+| Optional | Docker Compose (backend + nginx frontend) |
+
+## Documentation
+
+- [TECHNICAL_GUIDE.md](TECHNICAL_GUIDE.md) explains how everything works: architecture,
+  RAG, LangGraph nodes, tools, verification, providers, testing, evaluation,
+  troubleshooting, extension guides, security, and API examples.
+- [QUICK_START.md](QUICK_START.md) gives the Windows commands.
+- [data/evaluation/README.md](data/evaluation/README.md) covers the evaluation datasets, metrics and limits.
+- Interactive API docs are at `http://127.0.0.1:8000/docs` when the backend runs.
+
+## Project status and limitations
+
+This is a **portfolio project and working prototype**, not a production system:
+
+- No authentication, multi-tenancy or rate limiting. It is meant for one user on a local machine.
+- Research runs execute in in-process threads (a task queue would be needed at scale).
+- No OCR. Without an LLM, figure extraction is pattern-based and English-only. Tables are
+  read as flattened text, not as tables.
+- Real LLM providers are tested with mocked HTTP and a scripted model, and were run with
+  Groq on real public reports during development.
+  Semantic embeddings are implemented but not evaluated here (see the evaluation README).
+- PyMuPDF is licensed AGPL-3.0. Choose a licence for this repository with that in mind.
+
+All sample documents, companies and figures are **fictional** and were generated for testing.

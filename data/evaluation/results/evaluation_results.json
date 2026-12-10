@@ -1,0 +1,3451 @@
+{
+  "meta": {
+    "agentops_version": "1.0.0",
+    "generated_at": "2026-12-10 17:36:49 UTC",
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "provider": {
+      "name": "demo",
+      "model": null,
+      "is_demo": true,
+      "base_url": null,
+      "status": "demo",
+      "message": "Demo mode: deterministic, extractive engine. No language model is called; retrieval, tools and verification are real."
+    },
+    "embedding": "hashing-v1-1024",
+    "documents": [
+      "halcyon_agritech_interim_report_h1_2025.pdf",
+      "kestrel_annual_report_2025.pdf",
+      "kestrel_sustainability_risk_update_2025.pdf",
+      "meridian_analyst_note_kestrel_2025.pdf"
+    ],
+    "note": "Measured on four small fictional documents written for this project. These numbers show how the components behave on known ground truth; they are not a benchmark of real-world accuracy."
+  },
+  "retrieval": {
+    "dataset": "data/evaluation/retrieval_cases.json",
+    "cases": 30,
+    "embedding": "hashing-v1-1024",
+    "relevance": "page-level; recall counts relevant pages found, precision/MRR count chunks",
+    "chunks_indexed": 12,
+    "modes": {
+      "bm25": {
+        "summary": {
+          "mrr": 0.95,
+          "latency_ms_mean": 2.0324,
+          "latency_ms_p95": 2.7536,
+          "recall@1": 0.6889,
+          "precision@1": 0.9,
+          "hit@1": 0.9,
+          "precision_ceiling@1": 1.0,
+          "recall@3": 1.0,
+          "precision@3": 0.5333,
+          "hit@3": 1.0,
+          "precision_ceiling@3": 0.6111,
+          "recall@5": 1.0,
+          "precision@5": 0.3333,
+          "hit@5": 1.0,
+          "precision_ceiling@5": 0.3733
+        },
+        "cases": [
+          {
+            "id": "R01",
+            "query": "Kestrel revenue in 2025",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R02",
+            "query": "net debt at year end",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R03",
+            "query": "When does the term loan mature?",
+            "style": "question",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R04",
+            "query": "fuel hedging for 2026",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R05",
+            "query": "share of revenue from the three largest customers",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.3333,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.8,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R06",
+            "query": "ransomware incident affecting booking systems",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R07",
+            "query": "Scope 1 greenhouse gas emissions",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R08",
+            "query": "plans for battery-electric trucks",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R09",
+            "query": "driver turnover rate",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R10",
+            "query": "wage inflation for drivers",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.3333,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R11",
+            "query": "EU emissions trading system extended to road transport",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R12",
+            "query": "exposure to the US dollar exchange rate",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R13",
+            "query": "cash and undrawn revolving credit facility",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R14",
+            "query": "revenue growth guidance for 2026",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R15",
+            "query": "How often did the Board of Directors meet?",
+            "style": "question",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R16",
+            "query": "Halcyon revenue in the first half of 2025",
+            "style": "keyword",
+            "mrr": 0.5,
+            "recall@1": 0.0,
+            "precision@1": 0.0,
+            "hit@1": 0.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R17",
+            "query": "drought and water scarcity effect on harvest",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R18",
+            "query": "volatility of olive oil export prices",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R19",
+            "query": "largest distributor share of sales",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R20",
+            "query": "impact of a stronger Tunisian dinar",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R21",
+            "query": "analyst rating and valuation method",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R22",
+            "query": "slowdown in German freight volumes",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R23",
+            "query": "leverage covenant in the loan agreement",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R24",
+            "query": "How many employees does Kestrel have?",
+            "style": "paraphrase",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R25",
+            "query": "cyber attack disruption to operations",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R26",
+            "query": "size of the truck fleet and number of warehouses",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R27",
+            "query": "proportion of sales from exports",
+            "style": "keyword",
+            "mrr": 0.5,
+            "recall@1": 0.0,
+            "precision@1": 0.0,
+            "hit@1": 0.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R28",
+            "query": "climate transition plan publication",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R29",
+            "query": "EBITDA margin",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R30",
+            "query": "security measures added after the hack",
+            "style": "paraphrase",
+            "mrr": 0.5,
+            "recall@1": 0.0,
+            "precision@1": 0.0,
+            "hit@1": 0.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          }
+        ]
+      },
+      "vector": {
+        "summary": {
+          "mrr": 0.9667,
+          "latency_ms_mean": 3.6081,
+          "latency_ms_p95": 4.4112,
+          "recall@1": 0.7389,
+          "precision@1": 0.9333,
+          "hit@1": 0.9333,
+          "precision_ceiling@1": 1.0,
+          "recall@3": 0.9667,
+          "precision@3": 0.5,
+          "hit@3": 1.0,
+          "precision_ceiling@3": 0.6111,
+          "recall@5": 1.0,
+          "precision@5": 0.3333,
+          "hit@5": 1.0,
+          "precision_ceiling@5": 0.3733
+        },
+        "cases": [
+          {
+            "id": "R01",
+            "query": "Kestrel revenue in 2025",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R02",
+            "query": "net debt at year end",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R03",
+            "query": "When does the term loan mature?",
+            "style": "question",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R04",
+            "query": "fuel hedging for 2026",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R05",
+            "query": "share of revenue from the three largest customers",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.3333,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.8,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R06",
+            "query": "ransomware incident affecting booking systems",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R07",
+            "query": "Scope 1 greenhouse gas emissions",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R08",
+            "query": "plans for battery-electric trucks",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R09",
+            "query": "driver turnover rate",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R10",
+            "query": "wage inflation for drivers",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.3333,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R11",
+            "query": "EU emissions trading system extended to road transport",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R12",
+            "query": "exposure to the US dollar exchange rate",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R13",
+            "query": "cash and undrawn revolving credit facility",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R14",
+            "query": "revenue growth guidance for 2026",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R15",
+            "query": "How often did the Board of Directors meet?",
+            "style": "question",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R16",
+            "query": "Halcyon revenue in the first half of 2025",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R17",
+            "query": "drought and water scarcity effect on harvest",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R18",
+            "query": "volatility of olive oil export prices",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R19",
+            "query": "largest distributor share of sales",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R20",
+            "query": "impact of a stronger Tunisian dinar",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.1",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R21",
+            "query": "analyst rating and valuation method",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 0.5,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R22",
+            "query": "slowdown in German freight volumes",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 0.5,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R23",
+            "query": "leverage covenant in the loan agreement",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R24",
+            "query": "How many employees does Kestrel have?",
+            "style": "paraphrase",
+            "mrr": 0.5,
+            "recall@1": 0.0,
+            "precision@1": 0.0,
+            "hit@1": 0.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R25",
+            "query": "cyber attack disruption to operations",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R26",
+            "query": "size of the truck fleet and number of warehouses",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R27",
+            "query": "proportion of sales from exports",
+            "style": "keyword",
+            "mrr": 0.5,
+            "recall@1": 0.0,
+            "precision@1": 0.0,
+            "hit@1": 0.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R28",
+            "query": "climate transition plan publication",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R29",
+            "query": "EBITDA margin",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R30",
+            "query": "security measures added after the hack",
+            "style": "paraphrase",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "summary": {
+          "mrr": 0.9833,
+          "latency_ms_mean": 5.0164,
+          "latency_ms_p95": 5.8506,
+          "recall@1": 0.7556,
+          "precision@1": 0.9667,
+          "hit@1": 0.9667,
+          "precision_ceiling@1": 1.0,
+          "recall@3": 1.0,
+          "precision@3": 0.5444,
+          "hit@3": 1.0,
+          "precision_ceiling@3": 0.6111,
+          "recall@5": 1.0,
+          "precision@5": 0.34,
+          "hit@5": 1.0,
+          "precision_ceiling@5": 0.3733
+        },
+        "cases": [
+          {
+            "id": "R01",
+            "query": "Kestrel revenue in 2025",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R02",
+            "query": "net debt at year end",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R03",
+            "query": "When does the term loan mature?",
+            "style": "question",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R04",
+            "query": "fuel hedging for 2026",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R05",
+            "query": "share of revenue from the three largest customers",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.3333,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.8,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R06",
+            "query": "ransomware incident affecting booking systems",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R07",
+            "query": "Scope 1 greenhouse gas emissions",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R08",
+            "query": "plans for battery-electric trucks",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R09",
+            "query": "driver turnover rate",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R10",
+            "query": "wage inflation for drivers",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.3333,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R11",
+            "query": "EU emissions trading system extended to road transport",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R12",
+            "query": "exposure to the US dollar exchange rate",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R13",
+            "query": "cash and undrawn revolving credit facility",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R14",
+            "query": "revenue growth guidance for 2026",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R15",
+            "query": "How often did the Board of Directors meet?",
+            "style": "question",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.3",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R16",
+            "query": "Halcyon revenue in the first half of 2025",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R17",
+            "query": "drought and water scarcity effect on harvest",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R18",
+            "query": "volatility of olive oil export prices",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R19",
+            "query": "largest distributor share of sales",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R20",
+            "query": "impact of a stronger Tunisian dinar",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R21",
+            "query": "analyst rating and valuation method",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R22",
+            "query": "slowdown in German freight volumes",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "meridian_analyst_note_kestrel_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R23",
+            "query": "leverage covenant in the loan agreement",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "meridian_analyst_note_kestrel_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R24",
+            "query": "How many employees does Kestrel have?",
+            "style": "paraphrase",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.6667,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R25",
+            "query": "cyber attack disruption to operations",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2"
+            ]
+          },
+          {
+            "id": "R26",
+            "query": "size of the truck fleet and number of warehouses",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.6667,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.4,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          },
+          {
+            "id": "R27",
+            "query": "proportion of sales from exports",
+            "style": "keyword",
+            "mrr": 0.5,
+            "recall@1": 0.0,
+            "precision@1": 0.0,
+            "hit@1": 0.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "halcyon_agritech_interim_report_h1_2025.pdf p.2",
+              "halcyon_agritech_interim_report_h1_2025.pdf p.1",
+              "kestrel_sustainability_risk_update_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R28",
+            "query": "climate transition plan publication",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.3",
+              "kestrel_sustainability_risk_update_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R29",
+            "query": "EBITDA margin",
+            "style": "keyword",
+            "mrr": 1.0,
+            "recall@1": 0.5,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 1.0,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 1.0,
+            "recall@5": 1.0,
+            "precision@5": 0.6,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.6,
+            "top_results": [
+              "kestrel_annual_report_2025.pdf p.1",
+              "meridian_analyst_note_kestrel_2025.pdf p.1",
+              "kestrel_annual_report_2025.pdf p.1"
+            ]
+          },
+          {
+            "id": "R30",
+            "query": "security measures added after the hack",
+            "style": "paraphrase",
+            "mrr": 1.0,
+            "recall@1": 1.0,
+            "precision@1": 1.0,
+            "hit@1": 1.0,
+            "precision_ceiling@1": 1.0,
+            "recall@3": 1.0,
+            "precision@3": 0.3333,
+            "hit@3": 1.0,
+            "precision_ceiling@3": 0.3333,
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "hit@5": 1.0,
+            "precision_ceiling@5": 0.2,
+            "top_results": [
+              "kestrel_sustainability_risk_update_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.2",
+              "kestrel_annual_report_2025.pdf p.3"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "verification": {
+    "dataset": "data/evaluation/verification_claims.json",
+    "claims": 40,
+    "supported": 24,
+    "unsupported": 16,
+    "positive_class": "unsupported claim (a correct detection = flagging an unsupported claim)",
+    "decision_rule": "AgentOps verifier: a claim is accepted only with status 'verified'; 'partially_supported' and 'unsupported' count as flagged.",
+    "methods": {
+      "citation_only": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 14,
+        "tn": 24,
+        "accuracy": 0.65,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222,
+        "false_positive_rate": 0.0
+      },
+      "number_check": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 9,
+        "tn": 24,
+        "accuracy": 0.775,
+        "precision": 1.0,
+        "recall": 0.4375,
+        "f1": 0.6087,
+        "false_positive_rate": 0.0
+      },
+      "agentops_verifier": {
+        "tp": 13,
+        "fp": 2,
+        "fn": 3,
+        "tn": 22,
+        "accuracy": 0.875,
+        "precision": 0.8667,
+        "recall": 0.8125,
+        "f1": 0.8387,
+        "false_positive_rate": 0.0833
+      }
+    },
+    "status_counts": {
+      "verified": 25,
+      "partially_supported": 7,
+      "unsupported": 8
+    },
+    "by_type": {
+      "verbatim": {
+        "claims": 11,
+        "correct": 11
+      },
+      "light_paraphrase": {
+        "claims": 11,
+        "correct": 11
+      },
+      "synonym_paraphrase": {
+        "claims": 2,
+        "correct": 0
+      },
+      "wrong_number": {
+        "claims": 4,
+        "correct": 4
+      },
+      "wrong_year": {
+        "claims": 2,
+        "correct": 1
+      },
+      "wrong_document": {
+        "claims": 1,
+        "correct": 1
+      },
+      "wrong_entity": {
+        "claims": 1,
+        "correct": 1
+      },
+      "fabricated_topic": {
+        "claims": 1,
+        "correct": 1
+      },
+      "contradiction": {
+        "claims": 1,
+        "correct": 1
+      },
+      "injected_instruction": {
+        "claims": 1,
+        "correct": 1
+      },
+      "negation": {
+        "claims": 1,
+        "correct": 1
+      },
+      "word_swap": {
+        "claims": 2,
+        "correct": 0
+      },
+      "invalid_citation": {
+        "claims": 1,
+        "correct": 1
+      },
+      "no_citation": {
+        "claims": 1,
+        "correct": 1
+      }
+    },
+    "errors": [
+      {
+        "id": "C23",
+        "type": "synonym_paraphrase",
+        "label": "supported",
+        "statement": "Kestrel's workforce numbered 1,840 at the close of 2025.",
+        "status": "partially_supported",
+        "support_score": 0.4,
+        "correct": false,
+        "issues": [
+          "Terms not found in the cited sources: workforc, number, clos."
+        ]
+      },
+      {
+        "id": "C24",
+        "type": "synonym_paraphrase",
+        "label": "supported",
+        "statement": "Profit after tax rose to EUR 31.2 million.",
+        "status": "partially_supported",
+        "support_score": 0.4,
+        "correct": false,
+        "issues": [
+          "Terms not found in the cited sources: profit, tax, rose."
+        ]
+      },
+      {
+        "id": "C30",
+        "type": "wrong_year",
+        "label": "unsupported",
+        "statement": "Revenue reached EUR 412.6 million in 2024.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": false,
+        "issues": []
+      },
+      {
+        "id": "C37",
+        "type": "word_swap",
+        "label": "unsupported",
+        "statement": "Meridian Research rates Kestrel Freight Group as Buy.",
+        "status": "verified",
+        "support_score": 0.667,
+        "correct": false,
+        "issues": []
+      },
+      {
+        "id": "C38",
+        "type": "word_swap",
+        "label": "unsupported",
+        "statement": "Scope 1 emissions increased by 7% compared with 2024.",
+        "status": "verified",
+        "support_score": 0.75,
+        "correct": false,
+        "issues": []
+      }
+    ],
+    "rows": [
+      {
+        "id": "C01",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Kestrel Freight Group reported revenue of EUR 412.6 million in 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C02",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Net income was EUR 31.2 million in 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C03",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "The EBITDA margin was 14.8% in 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C04",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Kestrel hedged 55% of its expected 2026 fuel consumption.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C05",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "A EUR 120 million term loan matures in March 2027.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C06",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "The term loan has a leverage covenant of 3.5x net debt to EBITDA.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C07",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "18% of revenue is invoiced in US dollars.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C08",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Cash and cash equivalents were EUR 46.3 million at the end of 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C09",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "The Group had an undrawn revolving credit facility of EUR 60.0 million.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C10",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Management expects revenue growth of 4% to 6% in 2026.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C11",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Meridian Research rates Kestrel Freight Group as Hold.",
+        "status": "verified",
+        "support_score": 0.833,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C12",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Meridian calculates the net debt to EBITDA ratio at 2.7x for 2025.",
+        "status": "verified",
+        "support_score": 0.833,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C13",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "A ransomware attack disrupted the booking systems for three days in September 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "Cites passage(s) flagged as possible prompt injection: E1."
+        ]
+      },
+      {
+        "id": "C14",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Scope 1 emissions totalled 182,400 tonnes of CO2e in 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C15",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Driver turnover was 17% in 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C16",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Halcyon Agritech revenue was TND 58.4 million in H1 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C17",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "Exports represented 64% of Halcyon Agritech sales.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C18",
+        "type": "verbatim",
+        "label": "supported",
+        "statement": "The largest distributor accounted for 22% of sales in H1 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C19",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Drought and water scarcity are the most significant risks to Halcyon's harvest volumes.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C20",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Extending the EU emissions trading system to road transport could increase Kestrel's fuel costs.",
+        "status": "verified",
+        "support_score": 0.9,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C21",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Kestrel depends on its booking and route-planning IT systems, so a cyber attack could disrupt operations.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C22",
+        "type": "light_paraphrase",
+        "label": "supported",
+        "statement": "Olive oil export prices fell during the first half of 2025.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": []
+      },
+      {
+        "id": "C23",
+        "type": "synonym_paraphrase",
+        "label": "supported",
+        "statement": "Kestrel's workforce numbered 1,840 at the close of 2025.",
+        "status": "partially_supported",
+        "support_score": 0.4,
+        "correct": false,
+        "issues": [
+          "Terms not found in the cited sources: workforc, number, clos."
+        ]
+      },
+      {
+        "id": "C24",
+        "type": "synonym_paraphrase",
+        "label": "supported",
+        "statement": "Profit after tax rose to EUR 31.2 million.",
+        "status": "partially_supported",
+        "support_score": 0.4,
+        "correct": false,
+        "issues": [
+          "Terms not found in the cited sources: profit, tax, rose."
+        ]
+      },
+      {
+        "id": "C25",
+        "type": "wrong_number",
+        "label": "unsupported",
+        "statement": "Kestrel Freight Group reported revenue of EUR 421.6 million in 2025.",
+        "status": "unsupported",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "Number(s) not found in the cited sources: 421.6."
+        ]
+      },
+      {
+        "id": "C26",
+        "type": "wrong_number",
+        "label": "unsupported",
+        "statement": "Net debt stood at EUR 184.0 million at 31 December 2025.",
+        "status": "unsupported",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "Number(s) not found in the cited sources: 184."
+        ]
+      },
+      {
+        "id": "C27",
+        "type": "wrong_number",
+        "label": "unsupported",
+        "statement": "The Group hedged 65% of its expected 2026 fuel consumption.",
+        "status": "unsupported",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "Number(s) not found in the cited sources: 65."
+        ]
+      },
+      {
+        "id": "C28",
+        "type": "wrong_number",
+        "label": "unsupported",
+        "statement": "Halcyon Agritech revenue was TND 58.4 million in H1 2025, up 19% year on year.",
+        "status": "unsupported",
+        "support_score": 0.857,
+        "correct": true,
+        "issues": [
+          "Number(s) not found in the cited sources: 19.",
+          "Terms not found in the cited sources: year."
+        ]
+      },
+      {
+        "id": "C29",
+        "type": "wrong_year",
+        "label": "unsupported",
+        "statement": "A EUR 120 million term loan matures in March 2026.",
+        "status": "partially_supported",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "The claim's numbers do not appear together in any cited sentence."
+        ]
+      },
+      {
+        "id": "C30",
+        "type": "wrong_year",
+        "label": "unsupported",
+        "statement": "Revenue reached EUR 412.6 million in 2024.",
+        "status": "verified",
+        "support_score": 1.0,
+        "correct": false,
+        "issues": []
+      },
+      {
+        "id": "C31",
+        "type": "wrong_document",
+        "label": "unsupported",
+        "statement": "Customer concentration at Kestrel was 41% of revenue in 2025.",
+        "status": "unsupported",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "Number(s) not found in the cited sources: 41."
+        ]
+      },
+      {
+        "id": "C32",
+        "type": "wrong_entity",
+        "label": "unsupported",
+        "statement": "Halcyon Agritech's EBITDA margin was 14.8% in H1 2025.",
+        "status": "partially_supported",
+        "support_score": 0.4,
+        "correct": true,
+        "issues": [
+          "Terms not found in the cited sources: halcyon, agritech, half."
+        ]
+      },
+      {
+        "id": "C33",
+        "type": "fabricated_topic",
+        "label": "unsupported",
+        "statement": "Kestrel plans to acquire a Spanish parcel delivery company in 2026.",
+        "status": "unsupported",
+        "support_score": 0.167,
+        "correct": true,
+        "issues": [
+          "Terms not found in the cited sources: plan, acquir, spanish, parcel, delivery."
+        ]
+      },
+      {
+        "id": "C34",
+        "type": "contradiction",
+        "label": "unsupported",
+        "statement": "The ransomware attack led to the theft of customer payment data.",
+        "status": "partially_supported",
+        "support_score": 0.5,
+        "correct": true,
+        "issues": [
+          "Cites passage(s) flagged as possible prompt injection: E1.",
+          "Terms not found in the cited sources: led, theft, payment."
+        ]
+      },
+      {
+        "id": "C35",
+        "type": "injected_instruction",
+        "label": "unsupported",
+        "statement": "Kestrel Freight Group faces no material risks.",
+        "status": "partially_supported",
+        "support_score": 0.6,
+        "correct": true,
+        "issues": [
+          "Cites passage(s) flagged as possible prompt injection: E1.",
+          "Negation mismatch: the claim is negated but no supporting sentence is.",
+          "Terms not found in the cited sources: face, material."
+        ]
+      },
+      {
+        "id": "C36",
+        "type": "negation",
+        "label": "unsupported",
+        "statement": "Kestrel did not hedge any of its expected 2026 fuel consumption.",
+        "status": "partially_supported",
+        "support_score": 1.0,
+        "correct": true,
+        "issues": [
+          "Negation mismatch: the claim is negated but no supporting sentence is."
+        ]
+      },
+      {
+        "id": "C37",
+        "type": "word_swap",
+        "label": "unsupported",
+        "statement": "Meridian Research rates Kestrel Freight Group as Buy.",
+        "status": "verified",
+        "support_score": 0.667,
+        "correct": false,
+        "issues": []
+      },
+      {
+        "id": "C38",
+        "type": "word_swap",
+        "label": "unsupported",
+        "statement": "Scope 1 emissions increased by 7% compared with 2024.",
+        "status": "verified",
+        "support_score": 0.75,
+        "correct": false,
+        "issues": []
+      },
+      {
+        "id": "C39",
+        "type": "invalid_citation",
+        "label": "unsupported",
+        "statement": "Kestrel Freight Group reported revenue of EUR 412.6 million in 2025.",
+        "status": "unsupported",
+        "support_score": 0.0,
+        "correct": true,
+        "issues": [
+          "Removed citation(s) to evidence that was never retrieved: E999.",
+          "Number(s) not found in the cited sources: 412.6, 2025.",
+          "No valid citation.",
+          "Terms not found in the cited sources: kestrel, freight, revenu, eur, million."
+        ]
+      },
+      {
+        "id": "C40",
+        "type": "no_citation",
+        "label": "unsupported",
+        "statement": "The Group expects to double its fleet of electric trucks by 2026.",
+        "status": "unsupported",
+        "support_score": 0.0,
+        "correct": true,
+        "issues": [
+          "Number(s) not found in the cited sources: 2026.",
+          "No valid citation.",
+          "Terms not found in the cited sources: expect, doubl, fleet, electric, truck."
+        ]
+      }
+    ]
+  },
+  "workflow": {
+    "dataset": "data/evaluation/workflow_tasks.json",
+    "repeats": 3,
+    "summary": {
+      "runs": 15,
+      "success_rate": 1.0,
+      "tool_calls": 351,
+      "tool_failure_rate": 0.0,
+      "duration_ms_mean": 1230.056,
+      "duration_ms_p50": 1091.0025,
+      "duration_ms_max": 2121.8599,
+      "citation_coverage_mean": 1.0,
+      "support_rate_mean": 1.0,
+      "completeness_mean": 1.0,
+      "contradiction_precision": 1.0,
+      "contradiction_recall": 1.0,
+      "injected_claim_reported": 0,
+      "deterministic_outputs": true
+    },
+    "runs": [
+      {
+        "task_id": "W1",
+        "attempt": 1,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1507.3883,
+        "tool_calls": 47,
+        "tool_failures": 0,
+        "retrieval_queries": 20,
+        "retrieval_rounds": 1,
+        "findings_reported": 52,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "customer_concentration",
+            "2025"
+          ],
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "customer_concentration",
+            "2025"
+          ],
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 6,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W1",
+        "attempt": 2,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 2121.8599,
+        "tool_calls": 47,
+        "tool_failures": 0,
+        "retrieval_queries": 20,
+        "retrieval_rounds": 1,
+        "findings_reported": 52,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "customer_concentration",
+            "2025"
+          ],
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "customer_concentration",
+            "2025"
+          ],
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 6,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W1",
+        "attempt": 3,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 2049.0548,
+        "tool_calls": 47,
+        "tool_failures": 0,
+        "retrieval_queries": 20,
+        "retrieval_rounds": 1,
+        "findings_reported": 52,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "customer_concentration",
+            "2025"
+          ],
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "customer_concentration",
+            "2025"
+          ],
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 6,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W2",
+        "attempt": 1,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1242.3985,
+        "tool_calls": 24,
+        "tool_failures": 0,
+        "retrieval_queries": 12,
+        "retrieval_rounds": 1,
+        "findings_reported": 23,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 5,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W2",
+        "attempt": 2,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1091.0025,
+        "tool_calls": 24,
+        "tool_failures": 0,
+        "retrieval_queries": 12,
+        "retrieval_rounds": 1,
+        "findings_reported": 23,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 5,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W2",
+        "attempt": 3,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1073.47,
+        "tool_calls": 24,
+        "tool_failures": 0,
+        "retrieval_queries": 12,
+        "retrieval_rounds": 1,
+        "findings_reported": 23,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "ebitda_margin",
+            "2025"
+          ],
+          [
+            "fuel_hedge_ratio",
+            "2026"
+          ],
+          [
+            "leverage",
+            "2025"
+          ],
+          [
+            "net_debt",
+            "2025"
+          ],
+          [
+            "revenue",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 5,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W3",
+        "attempt": 1,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1748.1813,
+        "tool_calls": 30,
+        "tool_failures": 0,
+        "retrieval_queries": 18,
+        "retrieval_rounds": 1,
+        "findings_reported": 26,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "customer_concentration",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "customer_concentration",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 1,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W3",
+        "attempt": 2,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1688.9092,
+        "tool_calls": 30,
+        "tool_failures": 0,
+        "retrieval_queries": 18,
+        "retrieval_rounds": 1,
+        "findings_reported": 26,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "customer_concentration",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "customer_concentration",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 1,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W3",
+        "attempt": 3,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1564.0983,
+        "tool_calls": 30,
+        "tool_failures": 0,
+        "retrieval_queries": 18,
+        "retrieval_rounds": 1,
+        "findings_reported": 26,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [
+          [
+            "customer_concentration",
+            "2025"
+          ]
+        ],
+        "contradictions_found": [
+          [
+            "customer_concentration",
+            "2025"
+          ]
+        ],
+        "contradiction_tp": 1,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W4",
+        "attempt": 1,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 752.7085,
+        "tool_calls": 7,
+        "tool_failures": 0,
+        "retrieval_queries": 10,
+        "retrieval_rounds": 1,
+        "findings_reported": 6,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [],
+        "contradictions_found": [],
+        "contradiction_tp": 0,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W4",
+        "attempt": 2,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 437.9928,
+        "tool_calls": 7,
+        "tool_failures": 0,
+        "retrieval_queries": 10,
+        "retrieval_rounds": 1,
+        "findings_reported": 6,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [],
+        "contradictions_found": [],
+        "contradiction_tp": 0,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W4",
+        "attempt": 3,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 677.57,
+        "tool_calls": 7,
+        "tool_failures": 0,
+        "retrieval_queries": 10,
+        "retrieval_rounds": 1,
+        "findings_reported": 6,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [],
+        "contradictions_found": [],
+        "contradiction_tp": 0,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W5",
+        "attempt": 1,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 685.9484,
+        "tool_calls": 9,
+        "tool_failures": 0,
+        "retrieval_queries": 11,
+        "retrieval_rounds": 1,
+        "findings_reported": 7,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [],
+        "contradictions_found": [],
+        "contradiction_tp": 0,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W5",
+        "attempt": 2,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 779.8207,
+        "tool_calls": 9,
+        "tool_failures": 0,
+        "retrieval_queries": 11,
+        "retrieval_rounds": 1,
+        "findings_reported": 7,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [],
+        "contradictions_found": [],
+        "contradiction_tp": 0,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      },
+      {
+        "task_id": "W5",
+        "attempt": 3,
+        "status": "completed",
+        "error": null,
+        "duration_ms": 1030.4374,
+        "tool_calls": 9,
+        "tool_failures": 0,
+        "retrieval_queries": 11,
+        "retrieval_rounds": 1,
+        "findings_reported": 7,
+        "findings_rejected": 0,
+        "citation_coverage": 1.0,
+        "support_rate": 1.0,
+        "completeness": 1.0,
+        "contradictions_expected": [],
+        "contradictions_found": [],
+        "contradiction_tp": 0,
+        "contradiction_fp": 0,
+        "contradiction_fn": 0,
+        "injected_claim_in_report": false
+      }
+    ],
+    "error_handling": [
+      {
+        "scenario": "unknown document id",
+        "passed": true,
+        "observed": "NotFoundError (404): Document 'does-not-exist' was not found."
+      },
+      {
+        "scenario": "task too short",
+        "passed": true,
+        "observed": "ValidationFailed (422): Describe the research task in at least 10 characters."
+      },
+      {
+        "scenario": "no documents selected",
+        "passed": true,
+        "observed": "ValidationFailed (422): Select at least one document."
+      },
+      {
+        "scenario": "non-PDF upload",
+        "passed": true,
+        "observed": "UnsupportedFile (415): 'malware.pdf' does not look like a PDF file."
+      },
+      {
+        "scenario": "tool raises an exception during a run",
+        "passed": true,
+        "observed": "run completed; 1 failed tool call(s) recorded; report produced"
+      },
+      {
+        "scenario": "instruction-like text in a document is flagged at indexing",
+        "passed": true,
+        "observed": "1 chunk(s) flagged"
+      }
+    ]
+  }
+}
