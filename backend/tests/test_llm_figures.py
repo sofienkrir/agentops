@@ -367,3 +367,18 @@ def test_the_company_itself_is_not_read_as_one_of_its_segments():
     assert _subject_is_a_part("Logistics & Services", "Maersk")
     accepted, _ = check(fig(subject="Group"))                        # a group subject is kept
     assert accepted[0]["is_segment"] is False
+
+
+def test_brackets_holding_another_kind_of_quantity_are_not_a_comparative():
+    """The report writes this ratio two ways, and the brackets hold a ratio of the debt, not
+    the debt a year earlier. Either way, the 0.90x is the figure of the day."""
+    other = ("Net financial debt was €2,219.9 million at September 30, 2025 "
+             "(0.90 times last-twelve-month EBITDA).")
+    pool = _pool()
+    pool.add(Passage("a:p2:c1", "a", "amadeus.pdf", 2, 1, other, 1.0), "Q1")  # E5
+    for evidence_id, quote in (("E4", AMADEUS), ("E5", other)):
+        accepted, rejected = verify_llm_figures(
+            [fig(evidence_id=evidence_id, metric="leverage", as_written="0.90 times",
+                 quote=quote, period="September 30, 2025")], pool, DOCS)
+        assert not rejected, quote
+        assert [(f["value"], f["is_comparative"]) for f in accepted] == [(0.9, False)], quote

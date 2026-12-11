@@ -4,6 +4,10 @@ Hybrid retrieval uses Reciprocal Rank Fusion (RRF): each passage scores
 1 / (60 + rank) in each list it appears in, and the scores are added. RRF needs no
 score calibration between the two methods, which is why it is the usual default.
 
+Equal scores are common on a small corpus, so the order they are broken in decides the
+ranking. `_ranking_key` breaks them on where a chunk sits in the corpus, which is the same
+on the same documents from one run to the next.
+
 Every returned `Passage` carries full provenance: document id, filename, page
 number, chunk id and chunk index. Nothing downstream can cite a passage that
 did not come out of this function.
@@ -25,6 +29,15 @@ logger = logging.getLogger(__name__)
 
 RetrievalMode = Literal["hybrid", "vector", "bm25"]
 RRF_K = 60
+
+
+def _ranking_key(score: float, filename: str, page_number: int, chunk_index: int) -> tuple:
+    """Rank by score, and break a tie on where the chunk sits in the corpus.
+
+    Not on its chunk id: that id starts with the document's id, a fresh uuid at every upload,
+    so breaking a tie on it ranks the same documents differently from one run to the next.
+    """
+    return (-score, filename, page_number, chunk_index)
 
 
 @dataclass
@@ -136,9 +149,8 @@ class Retriever:
                     if vector_scores.get(cid, 1.0) >= min_score or cid in bm25_rank
                 }
 
-        ordered = sorted(fused.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]
-        passages = []
-        for rank, (chunk_id, score) in enumerate(ordered, start=1):
+        candidates = []
+        for chunk_id, score in fused.items():
             chunk = self.db.get_chunk(chunk_id)
             if not chunk:  # index and database out of sync: skip, never invent
                 logger.warning("Chunk %s found in an index but not in the database", chunk_id)
@@ -146,6 +158,11 @@ class Retriever:
             doc = docs.get(chunk["document_id"])
             if not doc:
                 continue
+            candidates.append((_ranking_key(score, doc["filename"], chunk["page_number"],
+                                            chunk["chunk_index"]), chunk_id, score, chunk, doc))
+        candidates.sort(key=lambda c: c[0])
+        passages = []
+        for rank, (_key, chunk_id, score, chunk, doc) in enumerate(candidates[:top_k], start=1):
             passages.append(Passage(
                 chunk_id=chunk_id,
                 document_id=chunk["document_id"],

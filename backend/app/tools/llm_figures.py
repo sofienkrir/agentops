@@ -199,16 +199,40 @@ def _is_change(quote: str, written: str) -> bool:
 _FLOW_METRICS = {"revenue", "net_income", "ebitda", "ebitda_margin", "operating_margin", "emissions"}
 
 
+def _quantity_kind(text: str) -> str | None:
+    """What a number is counted in, as the text writes it: a percentage, a multiple, a currency."""
+    if _PERCENT_RE.search(text):
+        return "%"
+    if _TIMES_RE.search(text):
+        return "x"
+    return _currency(text)
+
+
 def _bracketed(quote: str, written: str) -> bool:
     """ "USD 14.2bn (USD 15.8bn)": the value in brackets after another number is a comparative.
 
     Decided from the text, not the model, for the same reason as `_is_change`: the model marks
     every number in such a sentence as a comparative, the current one included, and a figure
     marked so is left out of the comparisons `compare_metric` reports.
+
+    Brackets after a number hold other things than last year's value of it. They hold it only
+    when both are counted in the same thing: "EUR 2,219.9 million (0.90 times last-twelve-month
+    EBITDA)" states a ratio of that debt, not the debt a year earlier.
     """
     q, w = normalize_text(quote), normalize_text(written)
     i = q.find(w)
-    return i > 0 and q[:i].rstrip().endswith("(") and bool(re.search(r"\d", q[:i]))
+    if i <= 0 or not q[:i].rstrip().endswith("("):
+        return False
+    before = q[:i].rstrip()[:-1]
+    numbers = list(_NUMBER_RE.finditer(before))
+    if not numbers:
+        return False
+    at = numbers[-1].start()
+    words = before[:at].split()
+    # The number before the bracket, with the word before it (often the currency) and whatever
+    # is written right after it (a scale, a percent sign, "times").
+    around = f"{words[-1] if words else ''} {before[at:]}"
+    return _quantity_kind(w) == _quantity_kind(around)
 
 
 # Report lines that sit right next to a number and name a figure AgentOps does not track.

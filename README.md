@@ -72,7 +72,7 @@ Measured with `python scripts/run_evaluation.py` on four small **fictional** doc
 
 | What | Result |
 |---|---|
-| Retrieval, 30 labelled queries (hybrid) | Recall@3 100%, Hit@1 96.7%, MRR 0.983 — on a 12-chunk corpus, so this is easy |
+| Retrieval, 30 labelled queries (hybrid) | Recall@3 100%, Hit@1 93.3%, MRR 0.967 — on a 12-chunk corpus, so this is easy |
 | Claim verification, 40 labelled claims | F1 0.839 for detecting unsupported claims, vs 0.222 (citation-only baseline) and 0.609 (citation + number check) |
 | Research workflow, 5 tasks × 3 runs, demo mode | 15/15 completed; 6/6 planted contradictions found with no false alarms; injected "no material risks" claim reported 0 times; identical results across repeats |
 | Error handling | 6/6 scenarios handled (unknown document, invalid task, non-PDF, tool crash mid-run, …) |

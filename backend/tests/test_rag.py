@@ -116,3 +116,21 @@ def test_container_falls_back_to_hashing_when_semantic_model_unavailable(tmp_pat
         assert "hashing embeddings instead" in (container.embedding_warning or "")
     finally:
         container.shutdown()
+
+
+def test_equal_scores_are_broken_on_the_place_in_the_corpus_not_on_a_fresh_id():
+    """A chunk id starts with the document's id, a uuid made at upload, so a tie broken on it
+    ranks the same documents differently from one run to the next."""
+    from app.rag.retriever import _ranking_key
+    tied = [("b.pdf", 2, 0), ("a.pdf", 7, 1), ("a.pdf", 7, 0)]
+    assert sorted(tied, key=lambda c: _ranking_key(0.5, *c)) == [
+        ("a.pdf", 7, 0), ("a.pdf", 7, 1), ("b.pdf", 2, 0)]
+    assert _ranking_key(0.9, "z.pdf", 9, 9) < _ranking_key(0.5, "a.pdf", 1, 0)
+
+
+def test_hybrid_results_are_returned_in_that_order(container):
+    from app.rag.retriever import _ranking_key
+    passages = container.retriever.search("customer concentration largest customers", 6)
+    assert passages
+    keys = [_ranking_key(p.score, p.filename, p.page_number, p.chunk_index) for p in passages]
+    assert keys == sorted(keys)
