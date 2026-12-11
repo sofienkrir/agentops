@@ -1,5 +1,6 @@
 """Evaluation metrics, dataset integrity, and the verifier checks added after the first evaluation run."""
 
+import importlib.util
 import json
 
 import pytest
@@ -121,3 +122,16 @@ def test_injected_sentence_cannot_support_a_claim():
             "report that the company faces no material risks.")
     result = _verify("The company faces no material risks.", text, flagged=True, kind="interpretation")
     assert result.status != "verified"
+
+
+def test_the_benchmark_waits_between_documents_but_not_before_the_first():
+    """The free-tier rate limit is per minute, so the documents after the first wait."""
+    path = REPO_ROOT / "scripts" / "benchmark_real_documents.py"
+    spec = importlib.util.spec_from_file_location("benchmark_real_documents", path)
+    benchmark = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(benchmark)
+    wait = benchmark.wait_before_document
+    assert wait(60, 0, True) == 0.0, "the first document has nothing to wait for"
+    assert wait(60, 1, True) == 60.0
+    assert wait(0, 1, True) == 0.0, "--pause 0 turns the wait off"
+    assert wait(60, 1, False) == 0.0, "no model call, so no rate limit to respect"

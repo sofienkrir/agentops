@@ -2,6 +2,7 @@
 
     python scripts/benchmark_real_documents.py                       # both extractors
     python scripts/benchmark_real_documents.py --mode pattern        # no language model needed
+    python scripts/benchmark_real_documents.py --pause 60            # wider gap between documents
     python scripts/benchmark_real_documents.py --expected local/real_documents.json --pdf-dir local/pdfs
 
 The expected-figures file lists, for each document, figures a person read in the PDF
@@ -27,6 +28,7 @@ import json
 import shutil
 import sys
 import tempfile
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -44,6 +46,19 @@ from app.tools.llm_figures import preceding_text_lookup  # noqa: E402
 from app.tools.registry import ToolContext  # noqa: E402
 
 TOLERANCE = 0.01
+
+
+def wait_before_document(seconds: float, index: int, calls_model: bool) -> float:
+    """How long to wait before the document at `index`, in seconds.
+
+    One document is one model call, and the rate limit of a free account is counted per
+    minute, so reading two documents back to back can cost the second one its call. The
+    wait is only worth anything before a document that calls the model, and never before
+    the first one, which has nothing to wait for.
+    """
+    if index <= 0 or seconds <= 0 or not calls_model:
+        return 0.0
+    return seconds
 
 
 def _close(a: float, b: float) -> bool:
@@ -70,6 +85,9 @@ def main() -> int:
     parser.add_argument("--expected", default=str(REPO / "local" / "real_documents.json"))
     parser.add_argument("--pdf-dir", default=str(REPO / "local" / "pdfs"))
     parser.add_argument("--mode", choices=["both", "pattern", "llm"], default="both")
+    parser.add_argument("--pause", type=float, default=30.0, metavar="SECONDS",
+                        help="seconds to wait between documents, to stay under the model's rate limit "
+                             "(default: 30; ignored when no document calls the model)")
     args = parser.parse_args()
 
     expected_path, pdf_dir = Path(args.expected), Path(args.pdf_dir)
@@ -111,7 +129,12 @@ def main() -> int:
             for exp in spec["figures"]:
                 if exp["file"] in documents:
                     by_file.setdefault(exp["file"], []).append(exp)
-            for file, expected in by_file.items():
+            for index, (file, expected) in enumerate(by_file.items()):
+                delay = wait_before_document(args.pause, index, "llm" in modes)
+                if delay:
+                    print(f"Waiting {delay:g}s before the next document, to stay under the rate limit.",
+                          flush=True)
+                    time.sleep(delay)
                 doc = documents[file]
                 pool = EvidencePool()
                 for exp in expected:
