@@ -124,14 +124,39 @@ def test_injected_sentence_cannot_support_a_claim():
     assert result.status != "verified"
 
 
-def test_the_benchmark_waits_between_documents_but_not_before_the_first():
-    """The free-tier rate limit is per minute, so the documents after the first wait."""
+def _benchmark():
     path = REPO_ROOT / "scripts" / "benchmark_real_documents.py"
     spec = importlib.util.spec_from_file_location("benchmark_real_documents", path)
-    benchmark = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(benchmark)
-    wait = benchmark.wait_before_document
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_benchmark_waits_between_documents_but_not_before_the_first():
+    """The free-tier rate limit is per minute, so the documents after the first wait."""
+    wait = _benchmark().wait_before_document
     assert wait(60, 0, True) == 0.0, "the first document has nothing to wait for"
     assert wait(60, 1, True) == 60.0
     assert wait(0, 1, True) == 0.0, "--pause 0 turns the wait off"
     assert wait(60, 1, False) == 0.0, "no model call, so no rate limit to respect"
+
+
+def test_the_benchmark_does_not_count_a_figure_a_report_would_leave_out():
+    """A comparative or a segment's figure never stands for the company's own figure.
+
+    `compare_metric` leaves both out, so counting them as found would overstate the result.
+    """
+    classify = _benchmark()._classify
+    expected = {"metric": "revenue", "period": "Q3 2025", "value": 14206.0, "unit": "USD million"}
+
+    def found(**flags):
+        return [{"document_id": "m", "metric": "revenue", "value": 14200.0, "unit": "USD million",
+                 "period": "Q3 2025", "page_number": 5, **flags}]
+
+    assert classify(expected, "m", found())[0] == "correct"
+    assert classify(expected, "m", found(is_comparative=True))[0] == "missed"
+    assert classify(expected, "m", found(is_segment=True))[0] == "missed"
+    assert classify(expected, "m", found(period=None))[0] == "no period"
+    assert classify(expected, "m", found(period=None, is_comparative=True))[0] == "missed"
+    assert classify(expected, "m", found(period="9M 2025"))[0] == "wrong period"
+    assert classify(expected, "m", found(period="9M 2025", is_segment=True))[0] == "missed"

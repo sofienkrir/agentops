@@ -15,7 +15,8 @@ For every expected figure the script retrieves passages the way the agent does
   correct       a figure of that document and metric with the value (within 1%) and the period
   no period     the value was found but without a period (safe: shown as "—", never as a claim)
   wrong period  the value was found with another period (the dangerous case)
-  missed        the value was not found
+  missed        the value was not found, or found only as a change, a forecast, a segment's or a
+                prior-period comparative, which `compare_metric` leaves out of its reports
 
 Nothing here changes the application; it only reads.
 """
@@ -47,6 +48,10 @@ from app.tools.registry import ToolContext  # noqa: E402
 
 TOLERANCE = 0.01
 
+# The flags `compare_metric` excludes. Every expected figure is the company's own figure for
+# the period stated, so a figure carrying one of these is not that figure, whatever it reads.
+EXCLUDED_FLAGS = ("is_change", "is_forecast", "is_segment", "is_comparative")
+
 
 def wait_before_document(seconds: float, index: int, calls_model: bool) -> float:
     """How long to wait before the document at `index`, in seconds.
@@ -67,7 +72,7 @@ def _close(a: float, b: float) -> bool:
 
 def _classify(expected: dict, doc_id: str, figures: list[dict]) -> tuple[str, dict | None]:
     candidates = [f for f in figures if f["document_id"] == doc_id and f["metric"] == expected["metric"]
-                  and not f.get("is_change") and f["unit"] == expected["unit"]
+                  and not any(f.get(flag) for flag in EXCLUDED_FLAGS) and f["unit"] == expected["unit"]
                   and _close(f["value"], expected["value"])]
     for f in candidates:
         if (f.get("period") or "") == expected["period"]:

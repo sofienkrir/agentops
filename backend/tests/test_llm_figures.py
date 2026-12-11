@@ -8,6 +8,8 @@ REVIEW = ("Review Q3 2025\nRevenue amounted to USD 14.2bn (USD 15.8bn), down by 
           "Ocean's EBITDA dropped to USD 1.8bn (USD 4.0bn).")
 SEGMENT = ("Financial review 9M 2025\nEBITDA increased by 22% or USD 225m to USD 1.3bn (USD 1.0bn), "
            "and the EBITDA margin improved by 1.9 percentage points to 11.4% (9.5%).")
+NINE_MONTHS = ("Financial review 9M 2025\nRevenue decreased by USD 231m to USD 40.7bn (USD 40.9bn) "
+               "in the first nine months of 2025")
 TABLE = "Amounts in USD million Q3 2025 Q3 2024\nRevenue 14,206 15,762\nEBITDA margin 18. 9% 30. 4%"
 AMADEUS = ("Net financial debt stood at €2,219.9 million at September 30, 2025 "
            "(equal to 0.90 times last-twelve-month EBITDA).")
@@ -21,6 +23,13 @@ def _pool():
     pool.add(Passage("m:p12:c0", "m", "maersk.pdf", 12, 0, SEGMENT, 1.0), "Q1")  # E2
     pool.add(Passage("m:p15:c0", "m", "maersk.pdf", 15, 0, TABLE, 1.0), "Q1")    # E3
     pool.add(Passage("a:p2:c0", "a", "amadeus.pdf", 2, 0, AMADEUS, 1.0), "Q1")   # E4
+    return pool
+
+
+def _pool_with_nine_months():
+    """The real 9M sentence, added as E5 by the tests that quote it."""
+    pool = _pool()
+    pool.add(Passage("m:p6:c0", "m", "maersk.pdf", 6, 0, NINE_MONTHS, 1.0), "Q1")  # E5
     return pool
 
 
@@ -65,9 +74,30 @@ def test_period_must_be_written_in_the_passage():
     assert accepted[0]["period"] == "9M 2025" and accepted[0]["is_segment"]
 
 
+def _both_numbers(flag: bool):
+    """The two real sentences, each with its current value and the prior one in brackets."""
+    nine_months = NINE_MONTHS.split("\n")[1]
+    return verify_llm_figures(
+        [fig(as_written=w, is_comparative=flag) for w in ("USD 14.2bn", "USD 15.8bn")]
+        + [fig(evidence_id="E5", period="9M 2025", quote=nine_months, as_written=w,
+               is_comparative=flag) for w in ("USD 40.7bn", "USD 40.9bn")],
+        _pool_with_nine_months(), DOCS)
+
+
 def test_bracketed_prior_value_is_a_comparative_even_if_the_model_says_otherwise():
-    accepted, _ = check(fig(as_written="USD 15.8bn", is_comparative=False))
-    assert accepted[0]["is_comparative"] and accepted[0]["value"] == 15800.0
+    accepted, rejected = _both_numbers(flag=False)
+    assert not rejected
+    assert [(f["value"], f["is_comparative"]) for f in accepted] == [
+        (14200.0, False), (15800.0, True), (40700.0, False), (40900.0, True)]
+
+
+def test_the_current_value_of_such_a_sentence_is_not_a_comparative_either():
+    """The model marks every number of "USD 14.2bn (USD 15.8bn)" as a comparative, the current
+    one included, and a comparative is left out of the comparisons. Only the text decides."""
+    accepted, rejected = _both_numbers(flag=True)
+    assert not rejected
+    assert [(f["value"], f["is_comparative"]) for f in accepted] == [
+        (14200.0, False), (15800.0, True), (40700.0, False), (40900.0, True)]
 
 
 def test_table_cell_takes_the_unit_the_table_states():

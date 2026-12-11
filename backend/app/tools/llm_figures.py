@@ -200,7 +200,12 @@ _FLOW_METRICS = {"revenue", "net_income", "ebitda", "ebitda_margin", "operating_
 
 
 def _bracketed(quote: str, written: str) -> bool:
-    """ "USD 14.2bn (USD 15.8bn)": the value in brackets after another number is a comparative."""
+    """ "USD 14.2bn (USD 15.8bn)": the value in brackets after another number is a comparative.
+
+    Decided from the text, not the model, for the same reason as `_is_change`: the model marks
+    every number in such a sentence as a comparative, the current one included, and a figure
+    marked so is left out of the comparisons `compare_metric` reports.
+    """
     q, w = normalize_text(quote), normalize_text(written)
     i = q.find(w)
     return i > 0 and q[:i].rstrip().endswith("(") and bool(re.search(r"\d", q[:i]))
@@ -480,7 +485,7 @@ def verify_llm_figures(items: list[Any], pool: EvidencePool, documents: dict[str
             page_number=ev.passage.page_number, entity=entity,
             is_forecast=bool(item.get("is_forecast")),
             is_segment=part or _segment_flag(item.get("segment"), entity),
-            is_comparative=bool(item.get("is_comparative")) or _bracketed(quote, written),
+            is_comparative=_bracketed(quote, written),
         ).to_dict()
         fig["source"] = "llm"
         if item.get("period") and period is None:
