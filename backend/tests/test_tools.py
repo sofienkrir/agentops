@@ -314,3 +314,39 @@ def test_gap_sentence_and_repeated_missing_notes_come_from_the_tools():
     kept, dropped = drop_contradicted_missing(missing, set(), docs, not_found)
     assert kept == ["Free cash flow for Maersk.", "EBITDA was not found in: amadeus.pdf."]
     assert dropped == []
+
+
+def test_two_disagreeing_values_for_one_period_are_not_the_company_s_figure():
+    """Maersk's 9M 2025 revenue is USD 40.7bn (p.6). The USD 11.1bn on p.12 is Logistics &
+    Services', written in prose that does not name the segment, so neither can stand as the
+    company's figure for that period."""
+    from app.rag.context import EvidencePool
+    from app.tools.builtin import CompareArgs, compare_metric
+    from app.tools.registry import ToolContext
+
+    def figure(value, page, evidence_id):
+        return {"document_id": "m", "metric": "revenue", "value": value, "unit": "USD million",
+                "period": "9M 2025", "entity": "Maersk", "filename": "maersk.pdf",
+                "page_number": page, "evidence_id": evidence_id, "sentence": f"... {value} ...",
+                "is_change": False, "is_forecast": False, "is_segment": False,
+                "is_comparative": False}
+
+    ctx = ToolContext(retriever=None, db=None, pool=EvidencePool(), document_ids=["m"],
+                      documents={"m": {"id": "m", "filename": "maersk.pdf", "entity": "Maersk"}})
+    ctx.figures = [figure(40700.0, 6, "E17"), figure(11100.0, 12, "E8")]
+    out = compare_metric(ctx, CompareArgs(metric="revenue"))
+
+    assert out["by_document"] == [], "neither value may be shown as Maersk's 9M revenue"
+    assert out["documents_without_value"] == [], "the document did give values"
+    assert out["contradictions"] == [], "a contradiction needs a second document"
+    assert out["trend_candidates"] == []
+    assert len(out["inconsistent_values"]) == 1
+    flagged = out["inconsistent_values"][0]
+    assert (flagged["period"], flagged["entity"], flagged["unit"]) == ("9M 2025", "Maersk", "USD million")
+    assert [(v["value"], v["page_number"]) for v in flagged["values"]] == [(11100.0, 12), (40700.0, 6)]
+
+    # One value, or two that agree within the tolerance, is still the company's figure.
+    ctx.figures = [figure(40700.0, 6, "E17"), figure(40700.0, 12, "E8")]
+    agreeing = compare_metric(ctx, CompareArgs(metric="revenue"))
+    assert not agreeing["inconsistent_values"]
+    assert [v["value"] for v in agreeing["by_document"][0]["values"]] == [40700.0, 40700.0]

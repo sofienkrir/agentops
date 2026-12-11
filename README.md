@@ -78,8 +78,22 @@ Measured with `python scripts/run_evaluation.py` on four small **fictional** doc
 | Error handling | 6/6 scenarios handled (unknown document, invalid task, non-PDF, tool crash mid-run, …) |
 
 On real reports, `python scripts/benchmark_real_documents.py` compares the extracted figures
-with figures checked by hand in the PDFs (correct, no period, wrong period, missed). The PDFs
-and the expected figures stay in `local/`, which git ignores.
+with figures checked by hand in the PDFs (correct, no period, wrong period, missed). 10 figures
+checked by hand in 2 reports: A.P. Moller - Maersk, *Interim Report Q3 2025*
+([press release, 6 November 2025](https://www.maersk.com/news/articles/2025/11/06/maersk-reports-strong-q3-2025-results)), and Amadeus, *9M 2025 results release*
+([amadeus.com/en/investors](https://amadeus.com/en/investors)). The PDFs and the expected
+figures stay in `local/`, which git ignores.
+
+| Extractor | correct | no period | wrong period | missed |
+|---|---|---|---|---|
+| Pattern rules only | 1 | 4 | 0 | 5 |
+| Model, then checked | 5-6 | 0 | 0 | 4-5 |
+
+In three runs with the final checks, no figure was given a wrong period or stored under the
+wrong metric. Segment figures were stored as group figures; the limitation below says how many,
+and what AgentOps does about it. Ten figures in two reports is a small sample, the model's
+answer varies between runs, and the free-tier rate limit can still force the fallback to the
+pattern extractor, which `--pause` makes less likely.
 
 The verifier's known blind spots are measured, not hidden:
 - single-word swaps ("Hold" → "Buy");
@@ -110,7 +124,7 @@ Then go to **Documents → Load sample documents → Research → Example 1 → 
 | Backend | Python 3.11–3.13, FastAPI, Pydantic v2, LangGraph, ChromaDB, PyMuPDF, SQLite, httpx |
 | Retrieval | Hybrid: embeddings (local hashing by default, optional Sentence-Transformers) + BM25, fused with Reciprocal Rank Fusion |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, React Router |
-| Quality | pytest (143 tests, ~92% coverage), Vitest, ruff, evaluation suite, live smoke test (23 checks), Playwright browser check during development |
+| Quality | pytest (150 tests, ~92% coverage), Vitest, ruff, evaluation suite, live smoke test (23 checks), Playwright browser check during development |
 | Optional | Docker Compose (backend + nginx frontend) |
 
 ## Documentation
@@ -130,11 +144,16 @@ This is a **portfolio project and working prototype**, not a production system:
 - Research runs execute in in-process threads (a task queue would be needed at scale).
 - No OCR. Without an LLM, figure extraction is pattern-based and English-only. Tables are
   read as flattened text, not as tables.
-- A figure stated in prose inside a segment's section ("Revenue grew by 1.0% ... to USD 11.1bn"
-  under a "Logistics & Services" heading) can still be read as the whole company's: the sentence
-  names no subject, so nothing AgentOps can check in the text says otherwise. Figures read from
-  a table row, and any the model attributes to a segment, are checked against that row's own
-  words and are never stored as the group's.
+- Segment figures written in prose inside a segment's section, without naming the segment, are
+  not recognised as segment figures ("Revenue grew by 1.0% ... to USD 11.1bn" under a "Logistics
+  & Services" heading): the sentence names no subject, so nothing AgentOps can check in the text
+  says otherwise. In the three measured runs, 4 of 10, 1 of 6 and 6 of 10 figures kept for
+  Maersk were Logistics & Services figures stored as group figures. When such a figure conflicts
+  with the group's figure for the same metric and period, AgentOps reports the inconsistency and
+  shows neither as the company's figure; when it is the only value (a segment's EBITDA margin,
+  say), it is shown as the company's. Figures read from a table row, and any the model
+  attributes to a segment, are checked against that row's own words and are never stored as the
+  group's.
 - Real LLM providers are tested with mocked HTTP and a scripted model, and were run with
   Groq on real public reports during development.
   Semantic embeddings are implemented but not evaluated here (see the evaluation README).

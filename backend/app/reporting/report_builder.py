@@ -126,6 +126,11 @@ def build_report(
         limitations.append(
             "Figures are extracted with patterns for common report phrasing; figures in tables or "
             "unusual wording may be missing from comparisons.")
+    if any(r.ok and r.tool == "compare_metric" and r.output.get("inconsistent_values")
+           for r in tool_results):
+        limitations.append(
+            "Several values for the same metric and period in one document; some may be segment "
+            "figures. They are listed as inconsistent values, not as the company's figure.")
     for ev in flagged:
         limitations.append(
             f"{ev.passage.source_label} ({ev.id}) contains text addressed to AI systems or "

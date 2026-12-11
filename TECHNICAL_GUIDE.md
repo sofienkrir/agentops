@@ -475,7 +475,7 @@ LLM can only *request* tools by name from this allow-list. It cannot run code.
 | `document_statistics` | Pages, words, chunks, flagged passages per document | `{documents, pages, per_document: [...]}` |
 | `extract_figures` | Pattern-based extraction of 13 metrics (revenue, net income, EBITDA margin, net debt, leverage, cash, …) with value, unit, period, entity, evidence id. It reads only evidence that was retrieved and skips flagged sentences. | `{count, figures: [...]}` |
 | `calculate` | `percent_change`, `difference`, `ratio`, `sum`, `average`, `cagr`, `share`. Arithmetic in Python, no `eval`. | `{operation, result, formula, label}` |
-| `compare_metric` | Groups one metric's values by entity, period and unit across documents. Values that differ by more than 0.5% are **contradictions**. Same-document period pairs become **trend candidates**. | `{by_document, contradictions, trend_candidates, documents_without_value}` |
+| `compare_metric` | Groups one metric's values by entity, period and unit across documents. Values that differ by more than 0.5% are **contradictions**. Same-document period pairs become **trend candidates**. | `{by_document, contradictions, inconsistent_values, trend_candidates, documents_without_value}` |
 | `scan_risks` | Classifies evidence sentences into 9 risk categories (liquidity and refinancing, customer concentration, FX, cyber, regulatory, …) with a keyword lexicon | `{categories: {name: [{sentence, evidence_id, filename}]}}` |
 
 ---
@@ -583,6 +583,7 @@ These rules decide what can be shown as a finding or a risk statement:
 | Kept findings citing the same document with the same figures are merged (best status wins); the verification counts are adjusted | `verifier.py → label_and_dedupe`, `graph.py` | the model's finding and the tool's finding for the same net debt |
 | With 2+ documents, summary sentences that give figures must name a company; an empty summary falls back to the template | `verifier.py → unnamed_figure_sentences`, `graph.py` | "Net financial debt was EUR 2,219.9 million, and leverage was 0.90 times." |
 | A figure in brackets right after another one is a prior-period comparative and is left out of comparisons | `figures.py → is_comparative` | "USD 14.2bn (USD 15.8bn)" listed as two current revenues |
+| One document, one metric, one period, one unit, two values that differ by more than the tolerance: neither is shown as the company's figure. They are reported as `inconsistent_values` with their pages, and the report gains a limitation line | `builtin.py → compare_metric` | Logistics & Services' "USD 11.1bn" (p.12) shown as Maersk's nine-month revenue beside the group's "USD 40.7bn" (p.6) |
 
 | Summary and conclusion sentences written by the model that claim data is absent ("does not provide", "lacks any", "only X is disclosed") are removed; an empty section falls back to the template | `verifier.py → absence_sentences`, `graph.py` | "nor does it provide revenue ... for Amadeus" while Amadeus revenue was extracted |
 | A model-written missing-information note is removed when a figure for one of its metrics was found in a document it names (or in any document if it names none); AgentOps' own "X was not found in: ..." lines are kept | `report_builder.py → drop_contradicted_missing` | "Revenue, EBITDA ... for Amadeus" listed as missing |
@@ -619,7 +620,7 @@ The model only proposes; `verify_llm_figures` decides:
 | A line that does not read as a sentence and prints more than one number must name its subject | the Ocean column of "Total revenue 26,659 11,139 3,986 1,119 -2,246 40,657" stored as the group's revenue |
 | The period must be written in the passage, or be the last period heading above it on the same page; otherwise the figure is kept **without** a period | "Q3 2025" put on a figure from a "Financial review 9M 2025" section |
 | A period named inside another sentence does not govern a figure; the last period *heading* above it does | "the strong volume performance in Q2 and Q3 2025" making the nine-month revenue below it a Q3 figure |
-| A value in brackets after another number is a comparative, whatever the model says | "USD 15.8bn" in "USD 14.2bn (USD 15.8bn)" |
+| A value in brackets after another number is a comparative, whatever the model says, but only when both are counted in the same thing | "USD 15.8bn" in "USD 14.2bn (USD 15.8bn)"; and the ratio in "EUR 2,219.9 million (0.90 times last-twelve-month EBITDA)" read as last year's debt |
 | Change or level is decided from the words before the number ("by", "up", "increased" … → change; "to", "amounted to" → level), never from the model's flag | "USD 14.2bn (USD 15.8bn), down 9.9%" flagged as a change and left out of comparisons |
 | A date on a flow metric (revenue, EBITDA, margins, net income) becomes the passage's part-year label ("9M 2025") or no period | revenue "at 30 Sep 2025" |
 | Passages go to the model in up to 2 calls of 12,000 characters, most relevant first | tables and later pages cut off by one prompt budget |

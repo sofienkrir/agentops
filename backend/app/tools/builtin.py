@@ -133,8 +133,43 @@ def compare_metric(ctx: ToolContext, args: CompareArgs) -> dict:
     levels = [f for f in ctx.figures if f["metric"] == args.metric and not f["is_change"]
               and not f.get("is_forecast") and not f.get("is_segment") and not f.get("is_comparative")]
 
-    by_document: dict[str, list[dict]] = defaultdict(list)
+    # One document, one metric, one period, one unit, and two values that do not agree: none
+    # of them can be shown as the company's figure, because one may be a segment's, written in
+    # prose that does not name the segment. They are reported as the disagreement they are.
+    within: dict[tuple, list[dict]] = defaultdict(list)
     for f in levels:
+        if f["period"]:
+            within[(f["document_id"], f["period"], f["unit"])].append(f)
+    inconsistent, disagreeing = [], set()
+    for key, figs in within.items():
+        values = sorted({f["value"] for f in figs})
+        gap = relative_difference(values[0], values[-1]) if len(values) > 1 else 0.0
+        if gap <= args.tolerance:
+            continue
+        disagreeing.add(key)
+        inconsistent.append({
+            "metric": args.metric,
+            "metric_label": METRICS[args.metric]["label"],
+            "document_id": key[0],
+            "filename": figs[0]["filename"],
+            "entity": figs[0]["entity"],
+            "period": key[1],
+            "unit": key[2],
+            "relative_difference_pct": round(gap * 100, 2),
+            "values": [
+                {"value": f["value"], "page_number": f["page_number"],
+                 "evidence_id": f["evidence_id"], "sentence": f["sentence"]}
+                for f in sorted(figs, key=lambda x: x["value"])
+            ],
+        })
+
+    # Documents that gave a value keep their place in the answer even when it is withheld here.
+    documents_with_value = {f["document_id"] for f in levels}
+    shown = [f for f in levels
+             if not (f["period"] and (f["document_id"], f["period"], f["unit"]) in disagreeing)]
+
+    by_document: dict[str, list[dict]] = defaultdict(list)
+    for f in shown:
         by_document[f["document_id"]].append(f)
 
     contradictions = []
@@ -199,10 +234,11 @@ def compare_metric(ctx: ToolContext, args: CompareArgs) -> dict:
             for d, figs in by_document.items()
         ],
         "contradictions": contradictions,
+        "inconsistent_values": inconsistent,
         "trend_candidates": trends,
         "documents_without_value": [
             ctx.documents[d]["filename"] for d in ctx.document_ids
-            if d in ctx.documents and d not in by_document
+            if d in ctx.documents and d not in documents_with_value
         ],
     }
 
